@@ -1,12 +1,20 @@
 #include <bits/stdc++.h>
 using namespace std;
+using ll = long long;
 
-const long long MOD = 1e9 + 7;
+const ll MOD = 1e9 + 7;
 
-int main()
-{
-    long long n; cin >> n;
-    long long ans = 1;
-    for (int i = 0; i < n; ++i) { ans *= 2; ans %= MOD; }
-    cout << ans << endl;
+ll exp(ll b, ll e) {
+    ll res = 1;
+    b %= MOD;
+    while (e > 0) {
+        if (e & 1) res = res * b % MOD;
+        b = b * b % MOD; e >>= 1; 
+    }
+    return res;
+}
+
+int main() {
+    ll n; cin >> n;
+    cout << exp(2, n) << endl;
 }

@@ -3,9 +3,7 @@ using namespace std;
 
 int main()
 {
-    int n; cin >> n;
-    int fivepow = 5;
-    int ans = 0;
-    while (fivepow <= n) { ans += n / fivepow; fivepow *= 5; }
+    int n; cin >> n; int ans = 0;
+    for (int f = 5; f <= n; f *= 5) ans += n / f;
     cout << ans << endl;
 }
